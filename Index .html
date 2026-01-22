@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Teacher App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="card profile-card">
+            <h2 id="schoolDisp">பாடசாலை பெயர்</h2>
+            <p id="teacherDisp">ஆசிரியர்: Mr/Mrs</p>
+            <div class="date-badge" id="fullDateDisp">Loading Date...</div>
+        </header>
+
+        <section class="card config-section">
+            <h3>⚙️ Profile அமைப்பு</h3>
+            <input type="text" id="schInput" placeholder="பாடசாலை பெயர் (எ.கா: Royal College)">
+            <div class="row">
+                <select id="titleSelect">
+                    <option value="Mr.">Mr.</option>
+                    <option value="Mrs.">Mrs.</option>
+                    <option value="Miss.">Miss.</option>
+                </select>
+                <input type="text" id="teachInput" placeholder="ஆசிரியர் பெயர்">
+            </div>
+            <button class="primary-btn" onclick="saveProfile()">Profile சேமிக்க</button>
+        </section>
+
+        <section class="card lessons-card">
+            <h3>📝 இன்றைய முக்கிய பாடங்கள்</h3>
+            <div class="lesson-inputs">
+                <input type="text" id="lesson1" placeholder="எ.கா: Grade 6 - Garden (PTS)">
+                <input type="text" id="lesson2" placeholder="எ.கா: Grade 10 - Drawing (DT)">
+                <input type="text" id="lesson3" placeholder="எ.கா: Grade 11 - Concrete (DT)">
+            </div>
+            <button class="accent-btn" onclick="saveDailyLessons()">இன்றைய பாடங்களைச் சேமி</button>
+        </section>
+
+        <section class="card timetable-card">
+            <div class="header-flex">
+                <h3>🕒 கால அட்டவணை</h3>
+                <select id="daySelect" onchange="loadDayTable()">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Time</th>
+                            <th>Sub/Gr/Div (Edit)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ttBody">
+                        </tbody>
+                </table>
+            </div>
+            <button class="save-btn" onclick="saveDayTable()">இந்த நாளுக்கான அட்டவணையைச் சேமி</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
